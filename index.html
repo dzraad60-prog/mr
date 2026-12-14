@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TIME FREEZE</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1117;font:14px system-ui,sans-serif;color:#e6edf3;touch-action:none}
+canvas{display:block}
+#ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{background:#161c24d9;color:#e6edf3;border:1px solid #2c3948;border-radius:8px;padding:9px 12px;font:inherit}
+button:disabled{opacity:.4}
+#frz{border-color:#7fd6ff;color:#7fd6ff}#res{border-color:#ffb454;color:#ffb454}.on{background:#7fd6ff!important;color:#06202c!important}
+label{display:flex;gap:6px;align-items:center;background:#161c24d9;border-radius:8px;padding:6px 10px;font-size:12px}
+input[type=range]{width:90px}
+#msg{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);text-align:center;font-size:12px;opacity:.85;pointer-events:none}
+#joy{position:fixed;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);width:120px;height:120px;border-radius:50%;border:1px solid #2c3948;background:#161c2466}
+#knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:#7fd6ff99}
+</style>
+<script>addEventListener('error',e=>{const m=document.getElementById('msg');if(m)m.textContent='Error: '+(e.message||'a script failed to load')});addEventListener('unhandledrejection',e=>{const m=document.getElementById('msg');if(m)m.textContent='Error: '+(e.reason&&e.reason.message||e.reason)})</script>
+</head><body>
+<div id="ui">
+<button id="bEnv">Load Environment</button><button id="bGlb">Load Character</button><button id="bScene">Load GLB Scene</button><button id="bAnim">Import Animation</button>
+<button id="bStart">Start Animation</button><button id="frz">Time Freeze</button><button id="res" disabled>Resume Time</button>
+<button id="bReset">Reset Scene</button><button id="bProbe">Engine Info</button><button id="bRot">Rotate: off</button>
+<label>Light<input id="sB" type="range" min="0" max="2" step=".05" value="1"></label>
+<label>Turn<input id="sY" type="range" min="0" max="6.28" step=".02" value="0"></label>
+<label>Speed<input id="sS" type="range" min=".1" max="2" step=".05" value="1"></label>
+</div>
+<div id="joy"><div id="knob"></div></div><div id="msg"></div><input id="f" type="file" hidden>
+<script type="module" src="/src/main.js"></script></body></html>
